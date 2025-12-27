@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Défi Cognitif Officiel - 2026</title>
+<style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(-45deg, #1a2a6c, #00bfa5, #fdbb2d, #6a1b9a);
+  background-size: 400% 400%;
+  animation: gradientBG 20s ease infinite;
+  color: #ffffff;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 100vh;
+  padding: 30px 0;
+  overflow-x: hidden;
+}
+
+@keyframes gradientBG {
+  0% {background-position:0% 50%;}
+  50% {background-position:100% 50%;}
+  100% {background-position:0% 50%;}
+}
+
+.container {
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255,255,255,0.2);
+  padding: 40px 30px;
+  max-width: 520px;
+  width: 90%;
+  border-radius: 24px;
+  text-align: center;
+  box-shadow: 0 25px 70px rgba(0,0,0,0.7);
+  transition: transform 0.3s ease;
+  position: relative;
+}
+
+.container:hover { transform: translateY(-3px); }
+
+.live-counter {
+  font-size: 16px;
+  font-weight: bold;
+  margin-bottom: 15px;
+  color: #00ff88;
+  text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+}
+
+h1 {
+  font-size: 34px;
+  margin-bottom: 15px;
+  letter-spacing: 1px;
+  text-shadow: 2px 2px 8px rgba(0,0,0,0.5);
+}
+
+p {
+  font-size: 17px;
+  line-height: 1.6;
+  margin-bottom: 20px;
+  color: #f0f0f0;
+}
+
+.progress-container {
+  width: 100%;
+  background: rgba(255,255,255,0.1);
+  height: 8px;
+  border-radius: 10px;
+  margin-bottom: 25px;
+  overflow: hidden;
+}
+.progress-bar {
+  width: 65%;
+  height: 100%;
+  background: #00ff88;
+  box-shadow: 0 0 10px #00ff88;
+  border-radius: 10px;
+  animation: progressAnim 2s ease-in-out infinite alternate;
+}
+@keyframes progressAnim {
+  0% { width: 40%; }
+  100% { width: 100%; }
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+  margin: 20px 0;
+  text-align: left;
+  display: inline-block;
+}
+ul li {
+  margin: 12px 0;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+}
+ul li::before {
+  content: '✓';
+  background: #00ff88;
+  color: #000;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  margin-right: 12px;
+  font-weight: bold;
+  font-size: 12px;
+}
+
+.cta-btn {
+  display: block;
+  background: linear-gradient(90deg,#00ff88,#00bfa5);
+  color:#003322;
+  text-decoration:none;
+  font-weight:900;
+  font-size:20px;
+  padding:18px;
+  border-radius:14px;
+  margin-top:25px;
+  text-transform:uppercase;
+  transition: all 0.3s ease;
+  box-shadow:0 5px 20px rgba(0,255,136,0.5);
+  animation:pulseBtn 2s infinite;
+}
+@keyframes pulseBtn {
+  0%{transform:scale(1);box-shadow:0 0 0 0 rgba(0,255,136,0.7);}
+  70%{transform:scale(1.05);box-shadow:0 0 0 15px rgba(0,255,136,0);}
+  100%{transform:scale(1);}
+}
+.cta-btn:hover{
+  background:#ffffff;
+  color:#000;
+  transform:translateY(-3px);
+}
+
+.footer{
+  font-size:13px;
+  color:#cccccc;
+  margin-top:25px;
+  border-top:1px solid rgba(255,255,255,0.1);
+  padding-top:15px;
+}
+
+.badge{
+  display:inline-block;
+  background: rgba(255,255,255,0.2);
+  padding:5px 12px;
+  border-radius:5px;
+  font-size:11px;
+  margin-bottom:10px;
+  text-transform:uppercase;
+}
+
+.reviews {
+  margin-top:30px;
+  max-height:300px;
+  overflow-y:auto;
+  text-align:left;
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius:12px;
+  padding:8px;
+  scrollbar-width: none; /* Firefox */
+}
+.reviews::-webkit-scrollbar { display: none; } /* Chrome, Edge, Safari */
+
+.review-item {
+  display:flex;
+  align-items:flex-start;
+  margin-bottom:15px;
+  background: rgba(255,255,255,0.05);
+  padding:10px 12px;
+  border-radius:12px;
+  transition: transform 0.3s ease, background 0.3s ease;
+}
+.review-item:hover {
+  transform: scale(1.05);
+  background: rgba(0,255,136,0.1);
+}
+
+.review-item img{
+  width:50px;
+  height:50px;
+  border-radius:50%;
+  margin-right:12px;
+  border:2px solid #00ff88;
+  transition: transform 0.3s ease;
+}
+.review-item:hover img{
+  transform: scale(1.1);
+}
+
+.review-text{
+  flex:1;
+}
+.review-text .name{
+  font-weight:bold;
+  font-size:14px;
+  margin-bottom:4px;
+}
+.review-text p{
+  margin:0 0 4px 0;
+  font-size:14px;
+  color:#e0e0e0;
+  transition: font-size 0.3s ease;
+}
+.review-item:hover .review-text p{
+  font-size:15px;
+}
+.review-text .stars{
+  color:#FFD700;
+  font-size:14px;
+  transition: text-shadow 0.3s ease;
+}
+.review-item:hover .review-text .stars{
+  text-shadow: 0 0 6px #FFD700;
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="live-counter">En direct: 1,402 en ligne</div>
+  <div class="badge">Officiel & Vérifié</div>
+  <h1>🧠 Défi Cognitif 2026</h1>
+
+  <div class="progress-container">
+    <div class="progress-bar"></div>
+  </div>
+
+  <p>
+    Analysez vos capacités cognitives en <strong>60 secondes</strong>.
+    Rejoignez plus de <strong>100,000 participants</strong ce mois-ci.
+  </p>
+
+  <ul>
+    <li>Analyse de logique</li>
+    <li>Calcul de l'âge mental</li>
+    <li>Certificat de résultat</li>
+  </ul>
+
+  <a class="cta-btn" href="https://ogads.com/TON_SMARTLINK_ICI">Commencer le défi</a>
+
+  <div class="reviews">
+      <div class="review-item">
+        <img src="https://randomuser.me/api/portraits/women/65.jpg" alt="User">
+        <div class="review-text"><div class="name">@Julie</div><p>Super test, très amusant !</p><div class="stars">★★★★★</div></div>
+      </div>
+      <div class="review-item">
+        <img src="https://randomuser.me/api/portraits/men/66.jpg" alt="User">
+        <div class="review-text"><div class="name">@Leo</div><p>Rapide et instructif.</p><div class="stars">★★★★☆</div></div>
+      </div>
+      <div class="review-item">
+        <img src="https://randomuser.me/api/portraits/women/67.jpg" alt="User">
+        <div class="review-text"><div class="name">@Emma</div><p>J’ai découvert mon QI exact, incroyable !</p><div class="stars">★★★★★</div></div>
+      </div>
+      <div class="review-item">
+        <img src="https://randomuser.me/api/portraits/men/68.jpg" alt="User">
+        <div class="review-text"><div class="name">@Lucas</div><p>Très intéressant et rapide.</p><div class="stars">★★★★★</div></div>
+      </div>
+      <div class="review-item">
+        <img src="https://randomuser.me/api/portraits/women/69.jpg" alt="User">
+        <div class="review-text"><div class="name">@Chloe</div><p>Test vraiment amusant et rapide.</p><div class="stars">★★★★★</div></div>
+      </div>
+  </div>
+
+  <div class="footer">
+    🔒 Cryptage SSL 256 bits – Données privées<br>
+    Évaluation basée sur les standards internationaux
+  </div>
+</div>
+</body>
+</html>
